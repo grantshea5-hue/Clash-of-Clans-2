@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mini Clash – TH5 Edition</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <canvas id="gameCanvas" width="1420" height="920"></canvas>
+  <canvas id="minimap" width="170" height="140"></canvas>
+
+  <div id="ui">
+    <div class="resources">
+      🪙 <span id="gold">8500</span>  💧 <span id="elixir">6200</span>  🌑 <span id="dark">200</span><br>
+      🏠 <span id="housing">0</span>/<span id="maxHousing">120</span>  ⭐ <span id="trophies">0</span>
+    </div>
+
+    <div id="tabs">
+      <button onclick="ui.switchTab('build')" class="active">Build</button>
+      <button onclick="ui.switchTab('army')">Army</button>
+      <button onclick="ui.switchTab('lab')">Lab</button>
+      <button onclick="ui.switchTab('raid')">Raid</button>
+    </div>
+
+    <div id="buildContent" class="tab-content active"></div>
+    <div id="armyContent" class="tab-content"></div>
+    <div id="labContent" class="tab-content"><div id="labPanel"></div></div>
+    <div id="raidContent" class="tab-content">
+      <button onclick="raid.startRaid()">Launch Enemy Raid</button>
+    </div>
+
+    <button onclick="saveGame()" style="margin-top:16px;background:#22c55e">💾 Save</button>
+    <button onclick="loadGame()">📂 Load</button>
+  </div>
+
+  <div id="gameOver">
+    <div id="goText">VICTORY!</div>
+    <button onclick="location.reload()" style="margin-top:50px;padding:18px 60px;font-size:26px;border-radius:16px;background:#22c55e">Play Again</button>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/helpers.js"></script>
+  <script src="js/buildings.js"></script>
+  <script src="js/defenses.js"></script>
+  <script src="js/troops.js"></script>
+  <script src="js/research.js"></script>
+  <script src="js/raid.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
